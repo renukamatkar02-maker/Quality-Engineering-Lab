@@ -1,0 +1,9 @@
+Positive: Valid payload to POST /posts should return success status.
+Negative: Missing required field 'title' should return 400.
+Negative: Empty values for fields should return validation error.
+Negative: Invalid datatype for userId (string instead of int).
+Edge: Very large string values for title/body.
+Edge: Special characters in fields.
+Security: SQL injection attempt in title.
+Security: Script injection in body.
+Performance: Multiple rapid POST requests should not degrade response.

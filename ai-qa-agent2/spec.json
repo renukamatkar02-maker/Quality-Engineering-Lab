@@ -1,0 +1,36 @@
+{
+  "baseUrl": "https://jsonplaceholder.typicode.com",
+  "endpoints": [
+    {
+      "name": "CreatePost",
+      "method": "POST",
+      "path": "/posts",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "requestSchema": {
+        "required": ["title", "body", "userId"],
+        "properties": {
+          "title": { "type": "string", "maxLength": 120 },
+          "body": { "type": "string", "maxLength": 2000 },
+          "userId": { "type": "integer", "min": 1, "max": 1000 }
+        }
+      },
+      "expected": {
+        "status": 201
+      }
+    },
+    {
+      "name": "GetPost",
+      "method": "GET",
+      "path": "/posts/{id}",
+      "pathParams": {
+        "id": { "type": "integer", "min": 1, "max": 100 }
+      },
+      "expected": {
+        "status": 200
+      }
+    }
+  ]
+}
+

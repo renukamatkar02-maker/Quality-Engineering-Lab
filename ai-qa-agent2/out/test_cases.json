@@ -1,0 +1,247 @@
+[
+  {
+    "id": "CreatePost-001",
+    "title": "CreatePost: Happy path should return 201",
+    "method": "POST",
+    "url": "https://jsonplaceholder.typicode.com/posts",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "payload": {
+      "title": "sample",
+      "body": "sample",
+      "userId": 1
+    },
+    "expected_status": 201,
+    "tags": [
+      "positive",
+      "smoke"
+    ],
+    "notes": "Valid request with expected response status."
+  },
+  {
+    "id": "CreatePost-002",
+    "title": "CreatePost: Missing required field 'title' should fail",
+    "method": "POST",
+    "url": "https://jsonplaceholder.typicode.com/posts",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "payload": {
+      "body": "sample",
+      "userId": 1
+    },
+    "expected_status": 400,
+    "tags": [
+      "negative",
+      "validation"
+    ],
+    "notes": "Remove required field 'title'. Expect validation error."
+  },
+  {
+    "id": "CreatePost-003",
+    "title": "CreatePost: Missing required field 'body' should fail",
+    "method": "POST",
+    "url": "https://jsonplaceholder.typicode.com/posts",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "payload": {
+      "title": "sample",
+      "userId": 1
+    },
+    "expected_status": 400,
+    "tags": [
+      "negative",
+      "validation"
+    ],
+    "notes": "Remove required field 'body'. Expect validation error."
+  },
+  {
+    "id": "CreatePost-004",
+    "title": "CreatePost: Missing required field 'userId' should fail",
+    "method": "POST",
+    "url": "https://jsonplaceholder.typicode.com/posts",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "payload": {
+      "title": "sample",
+      "body": "sample"
+    },
+    "expected_status": 400,
+    "tags": [
+      "negative",
+      "validation"
+    ],
+    "notes": "Remove required field 'userId'. Expect validation error."
+  },
+  {
+    "id": "CreatePost-005",
+    "title": "CreatePost: Type mismatch for 'userId' should fail",
+    "method": "POST",
+    "url": "https://jsonplaceholder.typicode.com/posts",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "payload": {
+      "title": "sample",
+      "body": "sample",
+      "userId": "not-an-int"
+    },
+    "expected_status": 400,
+    "tags": [
+      "negative",
+      "validation"
+    ],
+    "notes": "Send string for integer field 'userId'."
+  },
+  {
+    "id": "CreatePost-006",
+    "title": "CreatePost: 'title' exceeds maxLength should fail",
+    "method": "POST",
+    "url": "https://jsonplaceholder.typicode.com/posts",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "payload": {
+      "title": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "body": "sample",
+      "userId": 1
+    },
+    "expected_status": 400,
+    "tags": [
+      "negative",
+      "boundary"
+    ],
+    "notes": "'title' exceeds maxLength 120."
+  },
+  {
+    "id": "CreatePost-007",
+    "title": "CreatePost: 'body' exceeds maxLength should fail",
+    "method": "POST",
+    "url": "https://jsonplaceholder.typicode.com/posts",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "payload": {
+      "title": "sample",
+      "body": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "userId": 1
+    },
+    "expected_status": 400,
+    "tags": [
+      "negative",
+      "boundary"
+    ],
+    "notes": "'body' exceeds maxLength 2000."
+  },
+  {
+    "id": "CreatePost-008",
+    "title": "CreatePost: 'userId' below min should fail",
+    "method": "POST",
+    "url": "https://jsonplaceholder.typicode.com/posts",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "payload": {
+      "title": "sample",
+      "body": "sample",
+      "userId": 0
+    },
+    "expected_status": 400,
+    "tags": [
+      "negative",
+      "boundary"
+    ],
+    "notes": "'userId' below min 1."
+  },
+  {
+    "id": "CreatePost-009",
+    "title": "CreatePost: 'userId' above max should fail",
+    "method": "POST",
+    "url": "https://jsonplaceholder.typicode.com/posts",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "payload": {
+      "title": "sample",
+      "body": "sample",
+      "userId": 1001
+    },
+    "expected_status": 400,
+    "tags": [
+      "negative",
+      "boundary"
+    ],
+    "notes": "'userId' above max 1000."
+  },
+  {
+    "id": "CreatePost-010",
+    "title": "CreatePost: SQLi string in 'title' should be handled safely",
+    "method": "POST",
+    "url": "https://jsonplaceholder.typicode.com/posts",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "payload": {
+      "title": "' OR '1'='1",
+      "body": "sample",
+      "userId": 1
+    },
+    "expected_status": 201,
+    "tags": [
+      "security",
+      "sqli"
+    ],
+    "notes": "Inject SQL-like input; verify no crash, no leaked errors, and output is sanitized."
+  },
+  {
+    "id": "CreatePost-011",
+    "title": "CreatePost: XSS string in 'title' should be handled safely",
+    "method": "POST",
+    "url": "https://jsonplaceholder.typicode.com/posts",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "payload": {
+      "title": "<script>alert(1)</script>",
+      "body": "sample",
+      "userId": 1
+    },
+    "expected_status": 201,
+    "tags": [
+      "security",
+      "xss"
+    ],
+    "notes": "Inject script; verify response doesn't reflect script unsafely."
+  },
+  {
+    "id": "GetPost-001",
+    "title": "GetPost: Happy path should return 200",
+    "method": "GET",
+    "url": "https://jsonplaceholder.typicode.com/posts/1",
+    "headers": {},
+    "payload": null,
+    "expected_status": 200,
+    "tags": [
+      "positive",
+      "smoke"
+    ],
+    "notes": "Valid request with expected response status."
+  },
+  {
+    "id": "GetPost-002",
+    "title": "GetPost: Path param 'id' below min should fail",
+    "method": "GET",
+    "url": "https://jsonplaceholder.typicode.com/posts/0",
+    "headers": {},
+    "payload": null,
+    "expected_status": 404,
+    "tags": [
+      "negative",
+      "boundary"
+    ],
+    "notes": "'id' below min 1. Expect not found/validation."
+  }
+]
