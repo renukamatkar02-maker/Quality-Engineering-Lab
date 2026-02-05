@@ -14,4 +14,5 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python3 ai_qa_agent.py --spec spec.json --out out
+created a QA agent that reads an OpenAPI-like spec, validates it, generates risk-based test cases (negative/boundary/security), and exports them to Markdown/JSON and a JMeter-ready CSV for performance testing.
 
