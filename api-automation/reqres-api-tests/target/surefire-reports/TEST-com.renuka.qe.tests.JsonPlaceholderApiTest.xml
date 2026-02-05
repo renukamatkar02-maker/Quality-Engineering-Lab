@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.renuka.qe.tests.JsonPlaceholderApiTest" time="1.879" tests="4" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="gopherProxySet" value="false"/>
+    <property name="awt.toolkit" value="sun.lwawt.macosx.LWCToolkit"/>
+    <property name="java.specification.version" value="11"/>
+    <property name="sun.cpu.isalist" value=""/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/Users/renukamatkar/Documents/Quality-Engineering-Lab/api-automation/reqres-api-tests/target/test-classes:/Users/renukamatkar/Documents/Quality-Engineering-Lab/api-automation/reqres-api-tests/target/classes:/Users/renukamatkar/.m2/repository/io/rest-assured/rest-assured/5.4.0/rest-assured-5.4.0.jar:/Users/renukamatkar/.m2/repository/org/apache/groovy/groovy/4.0.16/groovy-4.0.16.jar:/Users/renukamatkar/.m2/repository/org/apache/groovy/groovy-xml/4.0.16/groovy-xml-4.0.16.jar:/Users/renukamatkar/.m2/repository/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar:/Users/renukamatkar/.m2/repository/org/apache/httpcomponents/httpcore/4.4.13/httpcore-4.4.13.jar:/Users/renukamatkar/.m2/repository/commons-logging/commons-logging/1.2/commons-logging-1.2.jar:/Users/renukamatkar/.m2/repository/commons-codec/commons-codec/1.11/commons-codec-1.11.jar:/Users/renukamatkar/.m2/repository/org/apache/httpcomponents/httpmime/4.5.13/httpmime-4.5.13.jar:/Users/renukamatkar/.m2/repository/org/hamcrest/hamcrest/2.2/hamcrest-2.2.jar:/Users/renukamatkar/.m2/repository/org/ccil/cowan/tagsoup/tagsoup/1.2.1/tagsoup-1.2.1.jar:/Users/renukamatkar/.m2/repository/io/rest-assured/json-path/5.4.0/json-path-5.4.0.jar:/Users/renukamatkar/.m2/repository/org/apache/groovy/groovy-json/4.0.16/groovy-json-4.0.16.jar:/Users/renukamatkar/.m2/repository/io/rest-assured/rest-assured-common/5.4.0/rest-assured-common-5.4.0.jar:/Users/renukamatkar/.m2/repository/io/rest-assured/xml-path/5.4.0/xml-path-5.4.0.jar:/Users/renukamatkar/.m2/repository/org/apache/commons/commons-lang3/3.11/commons-lang3-3.11.jar:/Users/renukamatkar/.m2/repository/org/testng/testng/7.10.2/testng-7.10.2.jar:/Users/renukamatkar/.m2/repository/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar:/Users/renukamatkar/.m2/repository/com/beust/jcommander/1.82/jcommander-1.82.jar:/Users/renukamatkar/.m2/repository/org/webjars/jquery/3.7.1/jquery-3.7.1.jar:"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="America/Los_Angeles"/>
+    <property name="java.vm.specification.version" value="11"/>
+    <property name="os.name" value="Mac OS X"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="/Library/Java/JavaVirtualMachines/temurin-11.jdk/Contents/Home/lib"/>
+    <property name="sun.java.command" value="/Users/renukamatkar/Documents/Quality-Engineering-Lab/api-automation/reqres-api-tests/target/surefire/surefirebooter-20260205110754302_3.jar /Users/renukamatkar/Documents/Quality-Engineering-Lab/api-automation/reqres-api-tests/target/surefire 2026-02-05T11-07-54_250-jvmRun1 surefire-20260205110754302_1tmp surefire_0-20260205110754302_2tmp"/>
+    <property name="http.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/Users/renukamatkar/Documents/Quality-Engineering-Lab/api-automation/reqres-api-tests/target/test-classes:/Users/renukamatkar/Documents/Quality-Engineering-Lab/api-automation/reqres-api-tests/target/classes:/Users/renukamatkar/.m2/repository/io/rest-assured/rest-assured/5.4.0/rest-assured-5.4.0.jar:/Users/renukamatkar/.m2/repository/org/apache/groovy/groovy/4.0.16/groovy-4.0.16.jar:/Users/renukamatkar/.m2/repository/org/apache/groovy/groovy-xml/4.0.16/groovy-xml-4.0.16.jar:/Users/renukamatkar/.m2/repository/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar:/Users/renukamatkar/.m2/repository/org/apache/httpcomponents/httpcore/4.4.13/httpcore-4.4.13.jar:/Users/renukamatkar/.m2/repository/commons-logging/commons-logging/1.2/commons-logging-1.2.jar:/Users/renukamatkar/.m2/repository/commons-codec/commons-codec/1.11/commons-codec-1.11.jar:/Users/renukamatkar/.m2/repository/org/apache/httpcomponents/httpmime/4.5.13/httpmime-4.5.13.jar:/Users/renukamatkar/.m2/repository/org/hamcrest/hamcrest/2.2/hamcrest-2.2.jar:/Users/renukamatkar/.m2/repository/org/ccil/cowan/tagsoup/tagsoup/1.2.1/tagsoup-1.2.1.jar:/Users/renukamatkar/.m2/repository/io/rest-assured/json-path/5.4.0/json-path-5.4.0.jar:/Users/renukamatkar/.m2/repository/org/apache/groovy/groovy-json/4.0.16/groovy-json-4.0.16.jar:/Users/renukamatkar/.m2/repository/io/rest-assured/rest-assured-common/5.4.0/rest-assured-common-5.4.0.jar:/Users/renukamatkar/.m2/repository/io/rest-assured/xml-path/5.4.0/xml-path-5.4.0.jar:/Users/renukamatkar/.m2/repository/org/apache/commons/commons-lang3/3.11/commons-lang3-3.11.jar:/Users/renukamatkar/.m2/repository/org/testng/testng/7.10.2/testng-7.10.2.jar:/Users/renukamatkar/.m2/repository/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar:/Users/renukamatkar/.m2/repository/com/beust/jcommander/1.82/jcommander-1.82.jar:/Users/renukamatkar/.m2/repository/org/webjars/jquery/3.7.1/jquery-3.7.1.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/Users/renukamatkar"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-01-21"/>
+    <property name="java.home" value="/Library/Java/JavaVirtualMachines/temurin-11.jdk/Contents/Home"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/Users/renukamatkar/Documents/Quality-Engineering-Lab/api-automation/reqres-api-tests"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.awt.graphicsenv" value="sun.awt.CGraphicsEnvironment"/>
+    <property name="surefire.real.class.path" value="/Users/renukamatkar/Documents/Quality-Engineering-Lab/api-automation/reqres-api-tests/target/surefire/surefirebooter-20260205110754302_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="ftp.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="java.runtime.version" value="11.0.26+4"/>
+    <property name="user.name" value="renukamatkar"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="15.6.1"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-11.0.26+4"/>
+    <property name="localRepository" value="/Users/renukamatkar/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="/var/folders/mm/g3dncb_x2bs5711qmm888z780000gn/T/"/>
+    <property name="java.version" value="11.0.26"/>
+    <property name="user.dir" value="/Users/renukamatkar/Documents/Quality-Engineering-Lab/api-automation/reqres-api-tests"/>
+    <property name="os.arch" value="aarch64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="java.awt.printerjob" value="sun.lwawt.macosx.CPrinterJob"/>
+    <property name="sun.os.patch.level" value="unknown"/>
+    <property name="java.library.path" value="/Users/renukamatkar/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:."/>
+    <property name="java.vm.info" value="mixed mode"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="11.0.26+4"/>
+    <property name="java.specification.maintenance.version" value="3"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeBig"/>
+    <property name="java.class.version" value="55.0"/>
+    <property name="socksNonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+  </properties>
+  <testcase name="createPost_shouldReturn201_andReturnId" classname="com.renuka.qe.tests.JsonPlaceholderApiTest" time="1.14">
+    <system-err><![CDATA[SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+]]></system-err>
+  </testcase>
+  <testcase name="getPosts_shouldReturn200" classname="com.renuka.qe.tests.JsonPlaceholderApiTest" time="0.087"/>
+  <testcase name="getSinglePost_shouldReturn200_andIdMatches" classname="com.renuka.qe.tests.JsonPlaceholderApiTest" time="0.073"/>
+  <testcase name="updatePost_shouldReturn200" classname="com.renuka.qe.tests.JsonPlaceholderApiTest" time="0.323"/>
+</testsuite>
